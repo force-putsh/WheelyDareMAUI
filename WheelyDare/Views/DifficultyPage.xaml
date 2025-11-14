@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:WheelyDare.ViewModels"
+             x:Class="WheelyDare.Views.DifficultyPage"
+             Title="Difficulté">
+
+    <!-- Fond d'écran avec overlay -->
+    <Grid>
+        <!-- Image de fond plein écran -->
+        <Image Source="background_image.png"
+               Aspect="AspectFill"
+               HorizontalOptions="Fill"
+               VerticalOptions="Fill"/>
+
+        <!-- Contenu principal -->
+        <Grid RowDefinitions="Auto,*,Auto"
+              Padding="20">
+
+            <!-- En-tête -->
+            <Border Grid.Row="0"
+                    BackgroundColor="{StaticResource DareColor}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 10,10,10,10"
+                    Padding="15"
+                    Margin="0,5,0,15"
+                    Shadow="0,3,10,#80000000">
+                <Label Text="Choisir la difficulté"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource LightText}"
+                       HorizontalOptions="Center"/>
+            </Border>
+
+            <!-- Zone centrale avec les options de difficulté -->
+            <VerticalStackLayout Grid.Row="1"
+                                 VerticalOptions="Center"
+                                 Spacing="20">
+
+                <Border BackgroundColor="{StaticResource SurfaceBackground}"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 15,15,15,15"
+                        Padding="20"
+                        Shadow="0,3,10,#80000000">
+
+                    <VerticalStackLayout Spacing="20">
+                        <Label Text="Sélectionnez le niveau de difficulté :"
+                               TextColor="{StaticResource LightText}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"/>
+
+                        <Button Text="Facile"
+                                Command="{Binding SetDifficultyAndNavigateCommand}"
+                                CommandParameter="Easy"
+                                BackgroundColor="{StaticResource EasyButtonBackground}"
+                                TextColor="{StaticResource LightText}"
+                                FontAttributes="Bold"
+                                CornerRadius="10"
+                                HeightRequest="60"
+                                Margin="0,10,0,0"/>
+
+                        <Button Text="Moyen"
+                                Command="{Binding SetDifficultyAndNavigateCommand}"
+                                CommandParameter="Medium"
+                                BackgroundColor="{StaticResource TruthColor}"
+                                TextColor="{StaticResource LightText}"
+                                FontAttributes="Bold"
+                                CornerRadius="10"
+                                HeightRequest="60"
+                                Margin="0,10,0,0"/>
+
+                        <Button Text="Difficile"
+                                Command="{Binding SetDifficultyAndNavigateCommand}"
+                                CommandParameter="Hard"
+                                BackgroundColor="{StaticResource HardButtonBackground}"
+                                TextColor="{StaticResource LightText}"
+                                FontAttributes="Bold"
+                                CornerRadius="10"
+                                HeightRequest="60"
+                                Margin="0,10,0,0"/>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Bouton pour revenir aux joueurs -->
+            <Button Grid.Row="2"
+                    Text="Retour aux joueurs"
+                    Command="{Binding NavigateBackCommand}"
+                    BackgroundColor="{StaticResource Secondary}"
+                    TextColor="{StaticResource LightText}"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    Padding="15"
+                    Margin="0,20,0,0"/>
+        </Grid>
+    </Grid>
+</ContentPage>

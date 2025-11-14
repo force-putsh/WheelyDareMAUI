@@ -1,0 +1,211 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+        xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+        <!-- Note: For Android please see also Platforms\Android\Resources\values\colors.xml -->
+
+        <!-- Couleurs principales -->
+        <Color x:Key="Primary">#C842A4</Color>
+        <!-- Rose vif pour "Action" -->
+        <Color x:Key="PrimaryDark">#9C3383</Color>
+        <!-- Version plus foncée de la couleur primaire -->
+        <Color x:Key="PrimaryLight">#DA68BC</Color>
+        <!-- Version plus claire de la couleur primaire -->
+        <Color x:Key="Secondary">#6A3FA4</Color>
+        <!-- Violet pour "Vérité" -->
+        <Color x:Key="SecondaryDark">#4E2E77</Color>
+        <!-- Version plus foncée de la couleur secondaire -->
+        <Color x:Key="SecondaryLight">#8B5EC4</Color>
+        <!-- Version plus claire de la couleur secondaire -->
+        <Color x:Key="Tertiary">#2D1A4D</Color>
+        <!-- Violet foncé pour "Tourner" -->
+        <Color x:Key="TertiaryDark">#1E1334</Color>
+        <!-- Version plus foncée de la couleur tertiaire -->
+        <Color x:Key="TertiaryLight">#3C2566</Color>
+        <!-- Version plus claire de la couleur tertiaire -->
+
+        <!-- Couleurs de base supplémentaires (souvent référencées) -->
+        <Color x:Key="Magenta">#C842A4</Color>
+        <Color x:Key="Purple">#6A3FA4</Color>
+        <Color x:Key="Violet">#8A2BE2</Color>
+        <Color x:Key="Lime">#00FF00</Color>
+        <Color x:Key="Teal">#008080</Color>
+        <Color x:Key="Indigo">#4B0082</Color>
+        <Color x:Key="Pink">#FFC0CB</Color>
+        <Color x:Key="DeepPink">#FF1493</Color>
+        <Color x:Key="HotPink">#FF69B4</Color>
+        <Color x:Key="LightPink">#FFB6C1</Color>
+        <Color x:Key="Orange">#FFA500</Color>
+        <Color x:Key="OrangeRed">#FF4500</Color>
+        <Color x:Key="DarkOrange">#FF8C00</Color>
+        <Color x:Key="Gold">#FFD700</Color>
+        <Color x:Key="Silver">#C0C0C0</Color>
+        <Color x:Key="Bronze">#CD7F32</Color>
+        <Color x:Key="Navy">#000080</Color>
+        <Color x:Key="RoyalBlue">#4169E1</Color>
+        <Color x:Key="SkyBlue">#87CEEB</Color>
+        <Color x:Key="LightBlue">#ADD8E6</Color>
+        <Color x:Key="Aqua">#00FFFF</Color>
+        <Color x:Key="Cyan">#00FFFF</Color>
+        <Color x:Key="Turquoise">#40E0D0</Color>
+        <Color x:Key="ForestGreen">#228B22</Color>
+        <Color x:Key="LightGreen">#90EE90</Color>
+        <Color x:Key="SeaGreen">#2E8B57</Color>
+        <Color x:Key="Olive">#808000</Color>
+        <Color x:Key="Red">#FF0000</Color>
+        <Color x:Key="DarkRed">#8B0000</Color>
+        <Color x:Key="Crimson">#DC143C</Color>
+        <Color x:Key="Maroon">#800000</Color>
+        <Color x:Key="Brown">#A52A2A</Color>
+        <Color x:Key="Chocolate">#D2691E</Color>
+        <Color x:Key="Tan">#D2B48C</Color>
+        <Color x:Key="Beige">#F5F5DC</Color>
+        <Color x:Key="Khaki">#F0E68C</Color>
+        <Color x:Key="LightGray">#D3D3D3</Color>
+        <Color x:Key="SlateGray">#708090</Color>
+        <Color x:Key="DimGray">#696969</Color>
+        <Color x:Key="DarkSlateGray">#2F4F4F</Color>
+
+        <!-- Couleurs de texte -->
+        <Color x:Key="PrimaryText">#F3EDF7</Color>
+        <!-- Texte clair -->
+        <Color x:Key="PrimaryDarkText">#E8DEF0</Color>
+        <!-- Texte clair légèrement plus foncé -->
+        <Color x:Key="SecondaryText">#D0C4DD</Color>
+        <!-- Texte secondaire -->
+        <Color x:Key="SecondaryDarkText">#BEB1CB</Color>
+        <!-- Texte secondaire foncé -->
+        <Color x:Key="TertiaryText">#9E9E9E</Color>
+        <!-- Texte tertiaire -->
+        <Color x:Key="InverseText">#1B0E2A</Color>
+        <!-- Texte inversé (fond sombre) -->
+        <Color x:Key="DisabledText">#9E9E9E</Color>
+        <!-- Texte désactivé -->
+
+        <!-- Couleurs d'arrière-plan -->
+        <Color x:Key="AppBackground">#1B0E2A</Color>
+        <!-- Fond principal de l'app -->
+        <Color x:Key="SurfaceBackground">#2D1A4D</Color>
+        <!-- Fond secondaire pour composants -->
+        <Color x:Key="ElevatedBackground">#3C2566</Color>
+        <!-- Fond légèrement élevé -->
+        <Color x:Key="DarkBackground">#120920</Color>
+        <!-- Fond sombre -->
+        <Color x:Key="OffBlack">#1B0E2A</Color>
+        <!-- Fond principal -->
+
+        <!-- Couleurs de l'application "Action ou Vérité" -->
+        <Color x:Key="TruthColor">#6A3FA4</Color>
+        <!-- Violet pour Vérité -->
+        <Color x:Key="TruthColorDark">#4E2E77</Color>
+        <!-- Violet foncé pour Vérité -->
+        <Color x:Key="TruthColorLight">#8B5EC4</Color>
+        <!-- Violet clair pour Vérité -->
+        <Color x:Key="DareColor">#C842A4</Color>
+        <!-- Rose pour Action -->
+        <Color x:Key="DareColorDark">#9C3383</Color>
+        <!-- Rose foncé pour Action -->
+        <Color x:Key="DareColorLight">#DA68BC</Color>
+        <!-- Rose clair pour Action -->
+        <Color x:Key="WheelBorder">#F3EDF7</Color>
+        <!-- Bordure de la roue -->
+        <Color x:Key="PlayerSectionEven">#6A3FA4</Color>
+        <!-- Sections paires -->
+        <Color x:Key="PlayerSectionOdd">#C842A4</Color>
+        <!-- Sections impaires -->
+        <Color x:Key="MidnightBlue">#1B0E2A</Color>
+        <!-- Bleu nuit -->
+        <Color x:Key="SpinButtonBackground">#2D1A4D</Color>
+        <!-- Fond du bouton "Tourner" -->
+        <Color x:Key="EasyButtonBackground">#38C172</Color>
+        <!-- Bouton "Facile" -->
+        <Color x:Key="HardButtonBackground">#E33463</Color>
+        <!-- Bouton "Difficile" -->
+        <Color x:Key="LightText">#F3EDF7</Color>
+        <!-- Texte clair -->
+        <Color x:Key="BackgroundOverlay">#801B0E2A</Color>
+        <!-- Overlay transparent pour le fond d'écran -->
+
+        <!-- Couleurs standard -->
+        <Color x:Key="White">White</Color>
+        <Color x:Key="Black">Black</Color>
+        <Color x:Key="Gray100">#E1E1E1</Color>
+        <Color x:Key="Gray200">#C8C8C8</Color>
+        <Color x:Key="Gray300">#ACACAC</Color>
+        <Color x:Key="Gray400">#919191</Color>
+        <Color x:Key="Gray500">#6E6E6E</Color>
+        <Color x:Key="Gray600">#404040</Color>
+        <Color x:Key="Gray900">#212121</Color>
+        <Color x:Key="Gray950">#141414</Color>
+
+        <!-- Couleurs d'états -->
+        <Color x:Key="Success">#4CAF50</Color>
+        <!-- Vert succès -->
+        <Color x:Key="SuccessDark">#388E3C</Color>
+        <!-- Vert succès foncé -->
+        <Color x:Key="Warning">#FFC107</Color>
+        <!-- Jaune avertissement -->
+        <Color x:Key="WarningDark">#FFA000</Color>
+        <!-- Jaune avertissement foncé -->
+        <Color x:Key="Error">#F44336</Color>
+        <!-- Rouge erreur -->
+        <Color x:Key="ErrorDark">#D32F2F</Color>
+        <!-- Rouge erreur foncé -->
+        <Color x:Key="Info">#2196F3</Color>
+        <!-- Bleu information -->
+        <Color x:Key="InfoDark">#1976D2</Color>
+        <!-- Bleu information foncé -->
+
+        <!-- Brushes standards -->
+        <SolidColorBrush x:Key="PrimaryBrush"
+                         Color="{StaticResource Primary}"/>
+        <SolidColorBrush x:Key="SecondaryBrush"
+                         Color="{StaticResource Secondary}"/>
+        <SolidColorBrush x:Key="TertiaryBrush"
+                         Color="{StaticResource Tertiary}"/>
+        <SolidColorBrush x:Key="WhiteBrush"
+                         Color="{StaticResource White}"/>
+        <SolidColorBrush x:Key="BlackBrush"
+                         Color="{StaticResource Black}"/>
+        <SolidColorBrush x:Key="Gray100Brush"
+                         Color="{StaticResource Gray100}"/>
+        <SolidColorBrush x:Key="Gray200Brush"
+                         Color="{StaticResource Gray200}"/>
+        <SolidColorBrush x:Key="Gray300Brush"
+                         Color="{StaticResource Gray300}"/>
+        <SolidColorBrush x:Key="Gray400Brush"
+                         Color="{StaticResource Gray400}"/>
+        <SolidColorBrush x:Key="Gray500Brush"
+                         Color="{StaticResource Gray500}"/>
+        <SolidColorBrush x:Key="Gray600Brush"
+                         Color="{StaticResource Gray600}"/>
+        <SolidColorBrush x:Key="Gray900Brush"
+                         Color="{StaticResource Gray900}"/>
+        <SolidColorBrush x:Key="Gray950Brush"
+                         Color="{StaticResource Gray950}"/>
+
+        <!-- Couleurs d'accent -->
+        <Color x:Key="Yellow100Accent">#F7B548</Color>
+        <Color x:Key="Yellow200Accent">#FFD590</Color>
+        <Color x:Key="Yellow300Accent">#FFE5B9</Color>
+        <Color x:Key="Cyan100Accent">#28C2D1</Color>
+        <Color x:Key="Cyan200Accent">#7BDDEF</Color>
+        <Color x:Key="Cyan300Accent">#C3F2F4</Color>
+        <Color x:Key="Blue100Accent">#3E8EED</Color>
+        <Color x:Key="Blue200Accent">#72ACF1</Color>
+        <Color x:Key="Blue300Accent">#A7CBF6</Color>
+
+        <!-- Brushes additionnels pour les éléments de l'application -->
+        <SolidColorBrush x:Key="PrimaryTextBrush"
+                         Color="{StaticResource PrimaryText}"/>
+        <SolidColorBrush x:Key="SecondaryTextBrush"
+                         Color="{StaticResource SecondaryText}"/>
+        <SolidColorBrush x:Key="TertiaryTextBrush"
+                         Color="{StaticResource TertiaryText}"/>
+        <SolidColorBrush x:Key="AppBackgroundBrush"
+                         Color="{StaticResource AppBackground}"/>
+        <SolidColorBrush x:Key="SurfaceBackgroundBrush"
+                         Color="{StaticResource SurfaceBackground}"/>
+</ResourceDictionary>

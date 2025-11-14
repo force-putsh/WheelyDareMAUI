@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:WheelyDare.ViewModels"
+             xmlns:models="clr-namespace:WheelyDare.Models"
+             xmlns:conv="clr-namespace:WheelyDare.Converters"
+             x:Class="WheelyDare.Views.PlayersPage"
+             x:DataType="vm:PlayersViewModel"
+             Shell.NavBarIsVisible="False"
+             Title="Joueurs">
+
+    <!-- Fond d'écran avec overlay -->
+    <Grid>
+        <!-- Image de fond plein écran -->
+        <Image Source="background_image.png"
+               Aspect="AspectFill"
+               HorizontalOptions="Fill"
+               VerticalOptions="Fill"/>
+
+        <!-- Contenu principal -->
+        <Grid RowDefinitions="Auto,*,Auto,Auto"
+              Padding="20">
+            <!-- Titre de la page -->
+            <Border Grid.Row="0"
+                    BackgroundColor="{StaticResource DareColor}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 10,10,10,10"
+                    Padding="15"
+                    Margin="0,5,0,15"
+                    Shadow="0,3,10,#80000000">
+                <Label Text="Ajouter des joueurs"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource LightText}"
+                       HorizontalOptions="Center"/>
+            </Border>
+
+            <!-- Formulaire d'ajout de joueur -->
+            <Border Grid.Row="0"
+                    Margin="0,70,0,0"
+                    Padding="15"
+                    StrokeThickness="1"
+                    Stroke="{StaticResource TruthColor}"
+                    StrokeShape="RoundRectangle 10,10,10,10"
+                    BackgroundColor="{StaticResource SurfaceBackground}"
+                    Shadow="0,3,10,#80000000">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Nom du joueur:"
+                           TextColor="{StaticResource LightText}"
+                           FontAttributes="Bold"/>
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="10">
+                        <Entry Text="{Binding PlayerName, Mode=TwoWay}"
+                               Placeholder="Entrez le nom du joueur"
+                               PlaceholderColor="{StaticResource Gray400}"
+                               TextColor="{StaticResource LightText}"
+                               Grid.Column="0"/>
+                        <Button Text="Ajouter"
+                                Command="{Binding AddPlayerCommand}"
+                                Grid.Column="1"
+                                BackgroundColor="{StaticResource TruthColor}"
+                                TextColor="{StaticResource LightText}"
+                                FontAttributes="Bold"
+                                CornerRadius="8"
+                                Padding="15,0"/>
+                    </Grid>
+                    <Label Text="{Binding ErrorMessage}"
+                           IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotNullOrEmptyBoolConverter}}"
+                           TextColor="{StaticResource HardButtonBackground}"
+                           FontSize="14"
+                           HorizontalOptions="Start"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Liste des joueurs -->
+            <ScrollView Grid.Row="1"
+                        Margin="0,20,0,0">
+                <CollectionView ItemsSource="{Binding Players}">
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout HorizontalOptions="Center"
+                                             VerticalOptions="Center">
+                            <Label Text="Aucun joueur ajouté"
+                                   FontSize="18"
+                                   TextColor="{StaticResource LightText}"
+                                   HorizontalOptions="Center"/>
+                            <Label Text="Ajoutez des joueurs pour commencer"
+                                   FontSize="16"
+                                   TextColor="{StaticResource Gray400}"
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Player">
+                            <SwipeView>
+                                <SwipeView.RightItems>
+                                    <SwipeItems>
+                                        <SwipeItem Text="Supprimer"
+                                                   Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PlayersViewModel}}, Path=RemovePlayerCommand}"
+                                                   CommandParameter="{Binding .}"
+                                                   BackgroundColor="{StaticResource HardButtonBackground}"/>
+                                    </SwipeItems>
+                                </SwipeView.RightItems>
+                                <Grid Padding="5">
+                                    <Border Stroke="{StaticResource TruthColor}"
+                                            StrokeThickness="1"
+                                            BackgroundColor="{StaticResource SurfaceBackground}"
+                                            Padding="15"
+                                            StrokeShape="RoundRectangle 8,8,8,8"
+                                            Shadow="0,3,10,#80000000">
+                                        <Label Text="{Binding Name}"
+                                               FontSize="18"
+                                               TextColor="{StaticResource LightText}"
+                                               FontAttributes="Bold"
+                                               VerticalOptions="Center"/>
+                                    </Border>
+                                </Grid>
+                            </SwipeView>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </ScrollView>
+
+            <!-- Alerte nombre insuffisant de joueurs -->
+            <Border Grid.Row="2"
+                    BackgroundColor="#FFD700"
+                    StrokeThickness="1"
+                    Stroke="#FF8C00"
+                    StrokeShape="RoundRectangle 10,10,10,10"
+                    Margin="0,15,0,15"
+                    Padding="15,10"
+                    IsVisible="{Binding IsAlertVisible}">
+                <HorizontalStackLayout Spacing="10"
+                        HorizontalOptions="Center">
+                    <Label Text="⚠️"
+                           FontSize="20"
+                           TextColor="#FF4500"
+                           VerticalOptions="Center"/>
+                    <Label Text="Minimum 2 joueurs requis pour continuer"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#FF4500"
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- Bouton pour choisir la difficulté et continuer -->
+            <Button Grid.Row="3"
+                    Text="{Binding ContinueButtonText}"
+                    Command="{Binding ContinueToDifficultyCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="{StaticResource LightText}"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    CornerRadius="10"
+                    HeightRequest="55"
+                    Margin="0,10,0,25"/>
+        </Grid>
+    </Grid>
+</ContentPage>
