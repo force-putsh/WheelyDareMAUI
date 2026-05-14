@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter pub *)",
+      "Bash(flutter analyze *)",
+      "Bash(head -c 200 \"/c/Users/vngou/Downloads/db_cluster-22-05-2025@12-26-46.backup\" | od -c | head -10)",
+      "Read(//c/Users/vngou/Downloads/**)",
+      "Bash(grep -n \"^\\\\\\\\\\\\\\\\\\\\.$\" \"/c/Users/vngou/Downloads/db_cluster-22-05-2025@12-26-46.backup\")",
+      "Bash(awk 'NR>2753 && /^\\\\\\\\\\\\.$/ {print NR; exit}' \"/c/Users/vngou/Downloads/db_cluster-22-05-2025@12-26-46.backup\")",
+      "Bash(python tool/import_supabase_backup.py \"/c/Users/vngou/Downloads/db_cluster-22-05-2025@12-26-46.backup\")",
+      "Bash(python -c \"import json; data=json.load\\(open\\('assets/data/challenges_seed.json',encoding='utf-8'\\)\\); print\\('Total:', len\\(data\\)\\); print\\('Easy sample:'\\); [print\\(' -',c['text'][:90]\\) for c in data if c['difficulty']=='easy'][:3]; print\\('Medium sample:'\\); [print\\(' -',c['text'][:90]\\) for c in data if c['difficulty']=='medium'][:3]\")"
+    ]
+  }
+}
